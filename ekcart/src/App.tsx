@@ -14,13 +14,13 @@ import './App.css'
 
 const App = () => {
   const { pathname } = useLocation()
-  const paths = ['/', '/Login',]
+  const paths = ['/', '/login']
   return (
     <>
       {paths.includes(pathname) && <Navbar />}
       <Routes>
         <Route path='/' element={<Registration />} />
-        <Route path='/Login' element={<Login />} /> 
+        <Route path='/login' element={<Login />} /> 
         <Route path='/view-product' element={<Layout><ViewProducts /></Layout>} />
         <Route path='/create-product' element={<Layout><CreateProduct /></Layout>} />
         <Route path='/edit-product/:_id' element={<Layout><EditProduct /></Layout>} />
