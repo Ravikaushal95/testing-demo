@@ -6,6 +6,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Swal from 'sweetalert2'
 import { useEffect } from 'react';
+import { FaArrowRight } from "react-icons/fa";
+import { BsCheck2Circle } from "react-icons/bs";
+import { BsCloudArrowUp } from "react-icons/bs";
+import { BsGrid } from "react-icons/bs";
+import { BsCurrencyRupee } from "react-icons/bs";
+import { BsTag } from "react-icons/bs";
+import { BsBoxSeam } from "react-icons/bs";
 const rule = yup.object().shape({
   title: yup.string().required(),
   price: yup.string().required(),
@@ -71,7 +78,7 @@ const EditProduct = () => {
         {/* Heading */}
         <div className="form-heading">
           <div className="heading-icon">
-            <i className="bi bi-box-seam"></i>
+            <BsBoxSeam />
           </div>
 
           <h2>Update <span>Product</span></h2>
@@ -84,13 +91,8 @@ const EditProduct = () => {
           <div className="form-group">
             <label>Product Title</label>
             <div className="input-group-custom">
-              <i className="bi bi-tag"></i>
-              <input
-                {...register('title')}
-                type="text"
-                className="form-control"
-                placeholder="Enter product name"
-              />
+              <BsTag />
+              <input {...register('title')} type="text" className="form-control" placeholder="Enter product name" />
             </div>
             {errors.title && <p className="form-error">{errors.title.message}</p>}
           </div>
@@ -99,13 +101,8 @@ const EditProduct = () => {
           <div className="form-group">
             <label>Product Price</label>
             <div className="input-group-custom">
-              <i className="bi bi-currency-rupee"></i>
-              <input
-                {...register('price')}
-                type="text"
-                className="form-control"
-                placeholder="Enter product price"
-              />
+              <BsCurrencyRupee />
+              <input {...register('price')} type="text" className="form-control" placeholder="Enter product price" />
             </div>
             {errors.price && <p className="form-error">{errors.price.message}</p>}
           </div>
@@ -114,13 +111,8 @@ const EditProduct = () => {
           <div className="form-group">
             <label>Product Category</label>
             <div className="input-group-custom">
-              <i className="bi bi-grid"></i>
-              <input
-                {...register('category')}
-                type="text"
-                className="form-control"
-                placeholder="Enter product category"
-              />
+              <BsGrid />
+              <input {...register('category')} type="text" className="form-control" placeholder="Enter product category" />
             </div>
             {errors.category && <p className="form-error">{errors.category.message}</p>}
           </div>
@@ -129,13 +121,8 @@ const EditProduct = () => {
           <div className="form-group">
             <label>Product Image</label>
             <div className="file-upload">
-              <i className="bi bi-cloud-arrow-up"></i>
-              <input
-                {...register('pic')}
-                type="file"
-                className="form-control"
-                accept="image/*"
-              />
+              <BsCloudArrowUp />
+              <input {...register('pic')} type="file" className="form-control" accept="image/*" />
             </div>
             <small>Choose JPG, PNG or WEBP image</small>
             {errors.pic && <p className="form-error">{errors.pic.message}</p>}
@@ -143,9 +130,9 @@ const EditProduct = () => {
 
           {/* Submit */}
           <button type="submit" className="update-submit">
-            <i className="bi bi-check2-circle me-2"></i>
+            <BsCheck2Circle className="me-2" />
             Update Product
-            <i className="bi bi-arrow-right ms-2"></i>
+            <FaArrowRight className="ms-2" />
           </button>
 
         </form>

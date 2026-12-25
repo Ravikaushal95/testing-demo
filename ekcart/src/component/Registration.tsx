@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form';
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
+import { BsBoxSeamFill, BsPersonPlusFill, BsPerson, BsEnvelope, BsTelephone, BsLock, BsArrowRight, BsList } from "react-icons/bs";
+
 const Schema: any = yup.object().shape({
     name: yup.string().required(),
     email: yup.string().required().email(),
@@ -55,17 +57,19 @@ const Registration = () => {
 
                     <div className="login-navbar">
                         <div className="login-brand">
-                            <i className="bi bi-box-seam-fill"></i>
+                            <BsBoxSeamFill />
                             <span>PRODUCTHUB</span>
                         </div>
+
                         <div className="login-menu">
-                            <i className="bi bi-list"></i> MENU
+                            <BsList /> MENU
                         </div>
                     </div>
 
                     <div className="glass-login-card register-card">
+
                         <div className="register-icon">
-                            <i className="bi bi-person-plus-fill"></i>
+                            <BsPersonPlusFill />
                         </div>
 
                         <h2>CREATE ACCOUNT</h2>
@@ -76,7 +80,7 @@ const Registration = () => {
                             <div className="glass-field">
                                 <label>Full Name</label>
                                 <div className="register-input">
-                                    <i className="bi bi-person"></i>
+                                    <BsPerson />
                                     <input type="text" placeholder="Enter your name" {...register('name')} />
                                 </div>
                                 {errors.name?.message && <p className="glass-error">{errors.name?.message}</p>}
@@ -85,7 +89,7 @@ const Registration = () => {
                             <div className="glass-field">
                                 <label>Email Address</label>
                                 <div className="register-input">
-                                    <i className="bi bi-envelope"></i>
+                                    <BsEnvelope />
                                     <input type="email" placeholder="Enter your email" {...register('email')} />
                                 </div>
                                 {errors.email?.message && <p className="glass-error">{errors.email?.message}</p>}
@@ -94,7 +98,7 @@ const Registration = () => {
                             <div className="glass-field">
                                 <label>Phone Number</label>
                                 <div className="register-input">
-                                    <i className="bi bi-telephone"></i>
+                                    <BsTelephone />
                                     <input type="tel" placeholder="Enter your phone number" {...register('phone')} />
                                 </div>
                                 {errors.phone?.message && <p className="glass-error">{errors.phone?.message}</p>}
@@ -103,14 +107,14 @@ const Registration = () => {
                             <div className="glass-field">
                                 <label>Password</label>
                                 <div className="register-input">
-                                    <i className="bi bi-lock"></i>
-                                    <input type="password" placeholder="Create your password" {...register('password')} />
+                                    <BsLock />
+                                    <input type="text" placeholder="Create your password" {...register('password')} />
                                 </div>
                                 {errors.password?.message && <p className="glass-error">{errors.password?.message}</p>}
                             </div>
 
                             <button type="submit" className="glass-login-btn register-submit">
-                                Create Account <i className="bi bi-arrow-right"></i>
+                                Create Account <BsArrowRight />
                             </button>
 
                         </form>
@@ -118,6 +122,7 @@ const Registration = () => {
                         <div className="glass-register">
                             Already have an account? <a href="/login">Login</a>
                         </div>
+
                     </div>
 
                 </div>

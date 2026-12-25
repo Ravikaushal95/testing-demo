@@ -1,6 +1,6 @@
 
 import { Link, NavLink } from 'react-router-dom'
-
+import { BsBoxSeamFill,BsPersonPlus,BsBoxArrowInRight } from "react-icons/bs";
 const Navbar = () => {
   return (
     <nav className="custom-navbar">
@@ -8,7 +8,7 @@ const Navbar = () => {
 
         <Link className="navbar-brand-custom" to="/">
           <span className="brand-icon">
-            <i className="bi bi-box-seam-fill"></i>
+           <BsBoxSeamFill />
           </span>
           <span>PRODUCT<span className="brand-highlight">HUB</span></span>
         </Link>
@@ -16,12 +16,12 @@ const Navbar = () => {
         <div className="navbar-links">
 
           <NavLink to="/" className="custom-nav-link">
-            <i className="bi bi-person-plus"></i>
+            <BsPersonPlus />
             Register
           </NavLink>
 
           <NavLink to="/login" className="custom-nav-link">
-            <i className="bi bi-box-arrow-in-right"></i>
+            <BsBoxArrowInRight />
             Login
           </NavLink>
 

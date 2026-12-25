@@ -1,6 +1,7 @@
 
 import { useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { BsChevronRight,BsPersonFill,BsBoxArrowRight,BsBell,BsLayers } from "react-icons/bs";
 
 const SideBar = () => {
 
@@ -35,7 +36,7 @@ const SideBar = () => {
             {/* Logo */}
             <div className="brand-section">
                 <div className="brand-icon">
-                    <i className="bi bi-layers"></i>
+                    <BsLayers />
                 </div>
 
                 <div>
@@ -49,16 +50,10 @@ const SideBar = () => {
                 <p className="menu-heading">MAIN MENU</p>
 
                 {urls.map((item) => (
-                    <NavLink
-                        key={item.path}
-                        to={item.path}
-                        className={({ isActive }) =>
-                            `sidebar-link ${isActive ? "active" : ""}`
-                        }
-                    >
+                    <NavLink key={item.path} to={item.path} className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}` }>
                         <i className={item.icon}></i>
                         <span>{item.text}</span>
-                        <i className="bi bi-chevron-right menu-arrow"></i>
+                        <BsChevronRight className="menu-arrow" />
                     </NavLink>
                 ))}
             </div>
@@ -68,7 +63,7 @@ const SideBar = () => {
 
                 <div className="admin-profile">
                     <div className="admin-avatar">
-                        <i className="bi bi-person-fill"></i>
+                        <BsPersonFill />
                     </div>
 
                     <div>
@@ -78,7 +73,7 @@ const SideBar = () => {
                 </div>
 
                 <button onClick={handleLogOut} className="logout-btn">
-                    <i className="bi bi-box-arrow-right"></i>
+                    <BsBoxArrowRight />
                     <span>Logout</span>
                 </button>
 
@@ -118,7 +113,7 @@ const Layout = ({ children }: any) => {
                     <div className="header-right">
                         <div className="online-status"></div>
                         <span>System Online</span>
-                        <i className="bi bi-bell header-bell"></i>
+                        <BsBell className="header-bell" />
                     </div>
                 </header>
 

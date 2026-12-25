@@ -4,6 +4,11 @@ import { useForm } from 'react-hook-form';
 import axios from "axios";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { BsEye, BsEyeSlash } from "react-icons/bs";
+import { BsBoxSeamFill } from "react-icons/bs";
+import { BsList } from "react-icons/bs";
+
 const Schema: any = yup.object().shape({
   email: yup.string().required().email(),
   password: yup.string().required()
@@ -11,6 +16,7 @@ const Schema: any = yup.object().shape({
 
 const Login = () => {
   const navigate = useNavigate()
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -45,9 +51,6 @@ const Login = () => {
     }
   };
   return (
-
-
-
     <div className="main-login-page">
 
       <div className="login-background">
@@ -55,12 +58,12 @@ const Login = () => {
         {/* HEADER */}
         <div className="login-navbar">
           <div className="login-brand">
-            <i className="bi bi-box-seam-fill"></i>
+            <BsBoxSeamFill />
             <span>PRODUCTHUB</span>
           </div>
 
           <div className="login-menu">
-            <i className="bi bi-list"></i> MENU
+            <BsList /> MENU
           </div>
         </div>
 
@@ -70,38 +73,26 @@ const Login = () => {
           <h2>LOGIN</h2>
           <p className="glass-subtitle">Enter your credentials to login</p>
 
-          <div className="login-tabs">
-            <button type="button" className="active-tab">Influencer</button>
-            <button type="button">Brand</button>
-          </div>
-
           <form onSubmit={handleSubmit(handleLogin)}>
 
             <div className="glass-field">
               <label>Email</label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                {...register("email")}
-              />
-              {errors.email?.message && (
-                <p className="glass-error">{errors.email?.message}</p>
-              )}
+              <input type="email" placeholder="Enter your email" {...register("email")} />
+              {errors.email?.message && (<p className="glass-error">{errors.email?.message}</p>)}
             </div>
 
             <div className="glass-field">
               <label>Password</label>
+
               <div className="glass-password">
-                <input
-                  type="password"
-                  placeholder="Enter your password"
-                  {...register("password")}
-                />
-                <i className="bi bi-eye"></i>
+                <input type={showPassword ? "text" : "password"} placeholder="Enter your password" {...register("password")}/>
+
+                <button type="button" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <BsEyeSlash /> : <BsEye />}
+                </button>
               </div>
-              {errors.password?.message && (
-                <p className="glass-error">{errors.password?.message}</p>
-              )}
+
+              {errors.password?.message && ( <p className="glass-error">{errors.password?.message}</p> )}
             </div>
 
             <div className="glass-options">
